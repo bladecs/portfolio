@@ -1,6 +1,6 @@
 import logo from "../assets/logo.jpeg"
 import { Contact } from 'lucide-react'
-import { useState } from "react"
+import { useEffect, useState } from "react"
 import { AnimatePresence, motion } from 'motion/react'
 
 const links = [
@@ -29,6 +29,30 @@ const links = [
 function Navbar() {
     const [activeLink, setActiveLink] = useState("home")
     const [menuOpen, setMenuOpen] = useState(false)
+    const [navHidden, setNavHidden] = useState(false)
+
+    useEffect(() => {
+        let lastScrollY = window.scrollY
+
+        const handleScroll = () => {
+            const currentScrollY = window.scrollY
+
+            if (currentScrollY < 40) {
+                setNavHidden(false)
+                setMenuOpen(false)
+            } else if (currentScrollY > lastScrollY + 4) {
+                setNavHidden(true)
+                setMenuOpen(false)
+            } else if (currentScrollY < lastScrollY - 4) {
+                setNavHidden(false)
+            }
+
+            lastScrollY = currentScrollY
+        }
+
+        window.addEventListener("scroll", handleScroll, { passive: true })
+        return () => window.removeEventListener("scroll", handleScroll)
+    }, [])
 
     const selectLink = (id) => {
         setActiveLink(id)
@@ -36,7 +60,13 @@ function Navbar() {
     }
 
     return (
-        <nav className="fixed top-0 z-[99] w-full px-4 py-4 text-white font-[var(--poppins)] font-bold lg:px-10 lg:py-6">
+        <motion.nav
+            initial={false}
+            animate={{ y: navHidden ? "-110%" : "0%", opacity: navHidden ? 0 : 1 }}
+            transition={{ duration: 0.3, ease: "easeInOut" }}
+            style={{ pointerEvents: navHidden ? "none" : "auto" }}
+            className="fixed top-0 z-[99] w-full px-4 py-4 text-white font-[var(--poppins)] font-bold lg:px-10 lg:py-6"
+        >
             <div className="nav-container relative flex w-full flex-row items-center justify-between rounded-full bg-[var(--navbar)] px-4 py-3">
                 <div className="in-1 flex flex-row items-center gap-4">
                     <img className="h-10 w-10 rounded-full bg-white object-cover lg:h-16 lg:w-16" src={logo} alt="Logo" />
@@ -115,7 +145,7 @@ function Navbar() {
                     )}
                 </AnimatePresence>
             </div>
-        </nav>
+        </motion.nav>
     )
 }
 

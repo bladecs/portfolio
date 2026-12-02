@@ -1,9 +1,21 @@
 @import "tailwindcss";
 
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 7rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
 :root {
   --primary: #1F1B3D;
   --secondary: #FF653F;
   --navbar: #080616;
+  --button: #162E93;
   --shadow:
     rgba(0, 0, 0, 0.1) 0 10px 15px -3px, rgba(0, 0, 0, 0.05) 0 4px 6px -2px;
 
@@ -67,6 +79,20 @@ body {
   filter: blur(5px);
 }
 
+.hero-section .switch-container {
+  width: min(100%, 30rem);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  box-sizing: border-box;
+}
+
+.hero-section .switch-option {
+  width: 100%;
+}
+
+.about-section{
+  box-shadow: 0 0 20px rgba(255, 255, 255, 0.3), 0 1px 3px rgba(255, 255, 255, 0.06);
+}
+
 @media (max-width: 1023px) {
   .hero-section {
     height: auto;
@@ -82,7 +108,8 @@ body {
     grid-template-columns: minmax(0, 1fr) minmax(220px, 0.72fr);
     grid-template-areas:
       "title image"
-      "caption caption";
+      "caption caption"
+      "switch switch";
     align-items: center;
     gap: 36px 28px;
   }
@@ -161,6 +188,33 @@ body {
     box-shadow: 0 12px 36px rgb(8 6 22 / 35%);
     box-sizing: border-box;
   }
+
+  .hero-section .switch-container {
+    position: static;
+    grid-area: switch;
+    justify-self: center;
+    gap: 4px;
+    max-width: 100%;
+    padding: 5px;
+    box-sizing: border-box;
+  }
+
+  .hero-section .switch-option {
+    min-width: 0;
+    padding: 12px clamp(12px, 2.5vw, 20px);
+    font-size: clamp(0.8rem, 1.6vw, 1rem);
+    line-height: 1.2;
+    white-space: nowrap;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+    font-family: inherit;
+  }
+
+  .hero-section .switch-container svg {
+    width: clamp(18px, 2.5vw, 24px);
+    height: clamp(18px, 2.5vw, 24px);
+  }
 }
 
 @media (max-width: 639px) {
@@ -173,7 +227,8 @@ body {
     grid-template-areas:
       "title title"
       "image stat"
-      "caption caption";
+      "caption caption"
+      "switch switch";
     align-items: center;
     gap: 24px 16px;
   }
@@ -202,6 +257,16 @@ body {
   .hero-section .stat {
     grid-area: stat;
     max-width: 100%;
+  }
+
+  .hero-section .switch-option {
+    padding: 10px clamp(6px, 2vw, 10px);
+    font-size: clamp(0.62rem, 2.8vw, 0.85rem);
+  }
+
+  .hero-section .switch-container svg {
+    width: 14px;
+    height: 14px;
   }
 
   .hero-section .caption-copy {

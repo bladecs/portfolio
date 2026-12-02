@@ -1,9 +1,11 @@
 import Me from "../assets/me.png"
 import { useEffect, useState } from "react"
 import { motion, useReducedMotion } from "motion/react"
+import { ArrowUpRight } from "lucide-react"
 
 function Hero() {
     const [isCompact, setIsCompact] = useState(() => window.matchMedia("(max-width: 1023px)").matches)
+    const [activeRole, setActiveRole] = useState("fullstack")
     const reduceMotion = useReducedMotion()
 
     useEffect(() => {
@@ -31,7 +33,7 @@ function Hero() {
         : { initial: false }
 
     return (
-        <section id="hero" className="relative h-230 hero-section">
+        <section id="home" className="relative h-230 hero-section">
             <div className="lyr-0 flex justify-center">
                 <motion.div className="title absolute z-1 top-45" {...entranceMotion()}>
                     <h1 className="text-8xl font-bold text-center text-white">I'm <span className="text-[var(--secondary)]">Hafizh</span>, <br/> Fullstack Developer</h1>
@@ -53,7 +55,37 @@ function Hero() {
                         <h3 className="text-white text-lg font-regular">Landing Page & Custom System</h3>
                     </div>
                 </motion.div>
-                <motion.img src={Me} alt="Hafizh" className="hero-image absolute bottom-0 z-10" {...entranceMotion(0.08, 0.96)} />
+                <motion.img src={Me} alt="Hafizh" className="hero-image absolute bottom-0 z-2" {...entranceMotion(0.08, 0.96)} />
+                <motion.div className="switch-container grid grid-cols-2 items-center absolute z-3 bottom-5 rounded-full px-3 py-2 bg-white/20 border-1 border-white backdrop-blur-md" {...entranceMotion(0.2, 0.98)}>
+                    <motion.button
+                        type="button"
+                        className="switch-option relative flex min-w-0 items-center justify-center whitespace-nowrap rounded-full px-9 py-5 text-lg font-bold text-white"
+                        aria-pressed={activeRole === "fullstack"}
+                        onClick={() => setActiveRole("fullstack")}
+                    >
+                        {activeRole === "fullstack" && <motion.span layoutId="active-role-background" className="switch-active-background absolute inset-0 rounded-full bg-[var(--button)]" transition={{ type: "spring", stiffness: 320, damping: 36 }} />}
+                        <span className="switch-option-content relative z-[1] flex items-center">
+                            Fullstack Dev
+                            <motion.span className="switch-arrow-wrap ml-2 inline-flex" animate={activeRole === "fullstack" ? { opacity: 1, x: 0, scale: 1 } : { opacity: 0, x: -5, scale: 0.85 }} transition={{ duration: 0.2 }} aria-hidden="true">
+                                <ArrowUpRight className="switch-arrow" />
+                            </motion.span>
+                        </span>
+                    </motion.button>
+                    <motion.button
+                        type="button"
+                        className="switch-option relative flex min-w-0 items-center justify-center whitespace-nowrap rounded-full px-9 py-5 text-lg font-bold text-white"
+                        aria-pressed={activeRole === "robotic"}
+                        onClick={() => setActiveRole("robotic")}
+                    >
+                        {activeRole === "robotic" && <motion.span layoutId="active-role-background" className="switch-active-background absolute inset-0 rounded-full bg-[var(--button)]" transition={{ type: "spring", stiffness: 320, damping: 36 }} />}
+                        <span className="switch-option-content relative z-[1] flex items-center">
+                            Robotic Designer
+                            <motion.span className="switch-arrow-wrap ml-2 inline-flex" animate={activeRole === "robotic" ? { opacity: 1, x: 0, scale: 1 } : { opacity: 0, x: -5, scale: 0.85 }} transition={{ duration: 0.2 }} aria-hidden="true">
+                                <ArrowUpRight className="switch-arrow" />
+                            </motion.span>
+                        </span>
+                    </motion.button>
+                </motion.div>
             </div>
         </section>
     )
