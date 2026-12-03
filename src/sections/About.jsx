@@ -53,26 +53,26 @@ function About() {
 
     return (
         <>
-            <section id="about" className="about-section p-15 z-99" style={{ backgroundImage: `url(${background})`, backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat" , borderRadius: "4rem"}}>
-                <div className="lyr-0 flex justify-center items-center gap-15">
+            <section id="about" className="about-section z-99 rounded-[2rem] px-6 py-10 sm:px-8 sm:py-12 lg:rounded-[4rem] lg:p-15" style={{ backgroundImage: `url(${background})`, backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat" }}>
+                <div className="lyr-0 flex flex-col justify-center items-center gap-8 lg:flex-row lg:gap-15">
                     <motion.img
                         src={me}
                         alt="Profile"
-                        className="w-80 rounded-xl object-cover border-2 border-white"
+                        className="w-full max-w-80 rounded-xl object-cover border-2 border-white lg:w-80"
                         initial={reduceMotion ? false : { opacity: 0, x: -48 }}
                         whileInView={{ opacity: 1, x: 0 }}
                         viewport={{ once: true, amount: 0.3 }}
                         transition={{ duration: reduceMotion ? 0 : 0.7, ease: "easeOut" }}
                     />
                     <motion.div
-                        className="text flex flex-col gap-5"
+                        className="text flex w-full flex-col gap-5 lg:flex-1"
                         initial={reduceMotion ? false : { opacity: 0, x: 48 }}
                         whileInView={{ opacity: 1, x: 0 }}
                         viewport={{ once: true, amount: 0.3 }}
                         transition={{ duration: reduceMotion ? 0 : 0.7, ease: "easeOut", delay: reduceMotion ? 0 : 0.12 }}
                     >
-                        <h1 className="text-white font-bold text-5xl">About <span className="text-[var(--secondary)]">Me</span></h1>
-                        <p className="text-white font-bold text-justify text-xl">
+                        <h1 className="text-white font-bold text-4xl sm:text-5xl">About <span className="text-[var(--secondary)]">Me</span></h1>
+                        <p className="text-white font-bold text-justify text-base sm:text-xl">
                             A Bachelor of Applied Science (D4) graduate in Industrial Informatics Engineering Technology from Politeknik Manufaktur Bandung with hands-on experience as a Full-Stack Developer, Mobile Developer, and QA Tester. Skilled in building web and mobile applications using Laravel, Vue.js, Node.js, and Flutter, alongside MySQL/MongoDB database management and automated testing (Pytest, Selenium). Currently working as an Educational Laboratory Technician (PLP) and software developer with a strong focus on efficient and scalable digital solutions.
                         </p>
                     </motion.div>
